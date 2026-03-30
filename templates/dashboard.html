@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .summary-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 15px;
+        }
+
+        .summary-card {
+            background: #f3f3f3;
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .meal-section {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .meal-section h2 {
+            margin-top: 0;
+            margin-bottom: 16px;
+        }
+
+        .meal-block {
+            margin-bottom: 25px;
+            border: 1px solid #e3e3e3;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .meal-header {
+            background: #f0f0f0;
+            padding: 12px 16px;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eaeaea;
+            text-align: left;
+        }
+
+        th {
+            background: #fafafa;
+        }
+
+        .meal-total {
+            padding: 14px 16px;
+            background: #fcfcfc;
+            font-weight: bold;
+        }
+
+        .empty-text {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dashboard</h1>
+        <p>Date: {{ today }}</p>
+
+        <div class="summary-box">
+            <h2>Daily totals</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <strong>Calories</strong>
+                    <p>{{ daily_totals.calories }}</p>
+                </div>
+                <div class="summary-card">
+                    <strong>Protein</strong>
+                    <p>{{ daily_totals.protein }} g</p>
+                </div>
+                <div class="summary-card">
+                    <strong>Fat</strong>
+                    <p>{{ daily_totals.fat }} g</p>
+                </div>
+                <div class="summary-card">
+                    <strong>Carbs</strong>
+                    <p>{{ daily_totals.carbs }} g</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="meal-section">
+            <h2>Breakfast</h2>
+            {% if grouped_meals.breakfast.items %}
+                <div class="meal-block">
+                    <div class="meal-header">Breakfast</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Grams</th>
+                                <th>Calories</th>
+                                <th>Protein</th>
+                                <th>Fat</th>
+                                <th>Carbs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in grouped_meals.breakfast.items %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.grams }}</td>
+                                    <td>{{ item.calories }}</td>
+                                    <td>{{ item.protein }}</td>
+                                    <td>{{ item.fat }}</td>
+                                    <td>{{ item.carbs }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="meal-total">
+                        Total: {{ grouped_meals.breakfast.totals.calories }} kcal |
+                        Protein: {{ grouped_meals.breakfast.totals.protein }} g |
+                        Fat: {{ grouped_meals.breakfast.totals.fat }} g |
+                        Carbs: {{ grouped_meals.breakfast.totals.carbs }} g
+                    </div>
+                </div>
+            {% else %}
+                <p class="empty-text">No breakfast meals yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="meal-section">
+            <h2>Lunch</h2>
+            {% if grouped_meals.lunch.items %}
+                <div class="meal-block">
+                    <div class="meal-header">Lunch</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Grams</th>
+                                <th>Calories</th>
+                                <th>Protein</th>
+                                <th>Fat</th>
+                                <th>Carbs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in grouped_meals.lunch.items %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.grams }}</td>
+                                    <td>{{ item.calories }}</td>
+                                    <td>{{ item.protein }}</td>
+                                    <td>{{ item.fat }}</td>
+                                    <td>{{ item.carbs }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="meal-total">
+                        Total: {{ grouped_meals.lunch.totals.calories }} kcal |
+                        Protein: {{ grouped_meals.lunch.totals.protein }} g |
+                        Fat: {{ grouped_meals.lunch.totals.fat }} g |
+                        Carbs: {{ grouped_meals.lunch.totals.carbs }} g
+                    </div>
+                </div>
+            {% else %}
+                <p class="empty-text">No lunch meals yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="meal-section">
+            <h2>Dinner</h2>
+            {% if grouped_meals.dinner.items %}
+                <div class="meal-block">
+                    <div class="meal-header">Dinner</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Grams</th>
+                                <th>Calories</th>
+                                <th>Protein</th>
+                                <th>Fat</th>
+                                <th>Carbs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in grouped_meals.dinner.items %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.grams }}</td>
+                                    <td>{{ item.calories }}</td>
+                                    <td>{{ item.protein }}</td>
+                                    <td>{{ item.fat }}</td>
+                                    <td>{{ item.carbs }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="meal-total">
+                        Total: {{ grouped_meals.dinner.totals.calories }} kcal |
+                        Protein: {{ grouped_meals.dinner.totals.protein }} g |
+                        Fat: {{ grouped_meals.dinner.totals.fat }} g |
+                        Carbs: {{ grouped_meals.dinner.totals.carbs }} g
+                    </div>
+                </div>
+            {% else %}
+                <p class="empty-text">No dinner meals yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="meal-section">
+            <h2>Snack</h2>
+            {% if grouped_meals.snack.items %}
+                <div class="meal-block">
+                    <div class="meal-header">Snack</div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Grams</th>
+                                <th>Calories</th>
+                                <th>Protein</th>
+                                <th>Fat</th>
+                                <th>Carbs</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in grouped_meals.snack.items %}
+                                <tr>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.grams }}</td>
+                                    <td>{{ item.calories }}</td>
+                                    <td>{{ item.protein }}</td>
+                                    <td>{{ item.fat }}</td>
+                                    <td>{{ item.carbs }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="meal-total">
+                        Total: {{ grouped_meals.snack.totals.calories }} kcal |
+                        Protein: {{ grouped_meals.snack.totals.protein }} g |
+                        Fat: {{ grouped_meals.snack.totals.fat }} g |
+                        Carbs: {{ grouped_meals.snack.totals.carbs }} g
+                    </div>
+                </div>
+            {% else %}
+                <p class="empty-text">No snack meals yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

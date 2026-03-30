@@ -1,0 +1,38 @@
+<html>
+
+<h1>Edit product</h1>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Name</label><br>
+        <input type="text" name="name" value="{{ product.name }}">
+    </p>
+
+    <p>
+        <label>Calories per 100 g</label><br>
+        <input type="number" name="calorie_100_gram" value="{{ product.calorie_100_gram }}">
+    </p>
+
+    <p>
+        <label>Protein per 100 g</label><br>
+        <input type="number" step="0.01" name="protein_gram" value="{{ product.protein_gram }}">
+    </p>
+
+    <p>
+        <label>Fat per 100 g</label><br>
+        <input type="number" step="0.01" name="fat_gram" value="{{ product.fat_gram }}">
+    </p>
+
+    <p>
+        <label>Carbohydrate per 100 g</label><br>
+        <input type="number" step="0.01" name="carbohydrate_gram" value="{{ product.carbohydrate_gram }}">
+    </p>
+
+    <button type="submit">Save</button>
+    <a href="{% url 'products' %}">Cancel</a>
+</form>
+
+
+</html>

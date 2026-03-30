@@ -1,0 +1,75 @@
+<html>
+
+
+<h1>Products</h1>
+
+<h2>Add new product</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <p>
+        <label>Name</label><br>
+        <input type="text" name="name">
+    </p>
+
+    <p>
+        <label>Calories per 100 g</label><br>
+        <input type="number" name="calorie_100_gram">
+    </p>
+
+    <p>
+        <label>Protein per 100 g</label><br>
+        <input type="number" step="0.01" name="protein_gram">
+    </p>
+
+    <p>
+        <label>Fat per 100 g</label><br>
+        <input type="number" step="0.01" name="fat_gram">
+    </p>
+
+    <p>
+        <label>Carbohydrate per 100 g</label><br>
+        <input type="number" step="0.01" name="carbohydrate_gram">
+    </p>
+
+    <button type="submit">Save</button>
+</form>
+
+<hr>
+
+<h2>All products</h2>
+
+<table border="1" cellpadding="8">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Calories</th>
+            <th>Protein</th>
+            <th>Fat</th>
+            <th>Carbohydrate</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.calorie_100_gram }}</td>
+                <td>{{ product.protein_gram }}</td>
+                <td>{{ product.fat_gram }}</td>
+                <td>{{ product.carbohydrate_gram }}</td>
+                <td>
+                    <a href="{% url 'edit_product' product.id %}" target="_blank">Edit</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">No products yet</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+</html>
