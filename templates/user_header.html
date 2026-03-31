@@ -1,0 +1,58 @@
+<header class="site-header">
+    <style>
+        .site-header {
+            max-width: 900px;
+            margin: 0 auto 30px auto;
+
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+
+            padding: 16px 24px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left,
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #222;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-link:hover {
+            background: #f2f2f2;
+        }
+
+        .logout-link {
+            color: #b30000;
+        }
+
+        .logout-link:hover {
+            background: #ffe5e5;
+        }
+    </style>
+
+    <div class="header-left">
+        <a href="/main/dashboard/" class="nav-link">Dashboard</a>
+        <a href="/main/activity/" class="nav-link">Activity</a>
+        <a href="/main/create_meal/" class="nav-link">Create-meal</a>
+    </div>
+
+    <div class="header-right">
+        <a href="/profile/" class="nav-link">Profile</a>
+        <a href="/logout/" class="nav-link logout-link">Logout</a>
+    </div>
+</header>
